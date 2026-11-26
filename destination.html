@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations - Tours &amp; Travels</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script defer src="js/bootstrap.bundle.min.js"></script>
+    <style>
+        :root {
+            --primary: #0d6efd;
+            --accent: #ffc107;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        /* Navbar */
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .25);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            transition: color .2s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--accent) !important;
+        }
+
+        /* Hero */
+        .page-hero {
+            background: linear-gradient(rgba(0, 0, 0, .55), rgba(0, 0, 0, .55)),
+                        url("images/bg2.jpg") center/cover no-repeat;
+            color: #fff;
+        }
+
+        .page-hero .lead {
+            color: rgba(255, 255, 255, .85);
+        }
+
+        .hero-badge {
+            background: var(--accent);
+            color: #212529;
+            font-weight: 600;
+        }
+
+        .breadcrumb-link {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .breadcrumb-link:hover {
+            color: var(--accent);
+        }
+
+        /* Section heading underline */
+        .section-title {
+            position: relative;
+            display: inline-block;
+            padding-bottom: .75rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        /* Filters */
+        .filter-pill {
+            border: 1px solid #dee2e6;
+            border-radius: 50rem;
+            padding: .45rem 1.25rem;
+            font-size: .9rem;
+            font-weight: 500;
+            color: #495057;
+            background: #fff;
+            cursor: pointer;
+            transition: all .2s ease;
+        }
+
+        .filter-pill:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .filter-pill.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+
+        /* Destination cards */
+        .card {
+            transition: transform .3s ease, box-shadow .3s ease;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, .15) !important;
+        }
+
+        .card-img-wrapper {
+            overflow: hidden;
+            height: 240px;
+            position: relative;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .5s ease;
+        }
+
+        .card:hover .card-img-wrapper img {
+            transform: scale(1.08);
+        }
+
+        .destination-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 2;
+        }
+
+        .rating-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 2;
+        }
+
+        .price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .meta-item i {
+            color: var(--accent);
+        }
+
+        .card-text {
+            min-height: 3.75rem;
+        }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+        }
+
+        /* Footer */
+        .footer-link {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color .2s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--accent);
+        }
+
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .1);
+            color: #fff;
+            margin: 0 .25rem;
+            transition: background .2s ease, transform .2s ease;
+        }
+
+        .footer-social a:hover {
+            background: var(--accent);
+            color: #212529;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fa-solid fa-plane-departure me-2 text-warning"></i>Tours &amp; Travels
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="booking.html">Booking</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="destination.html">Destination</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="packages.html">Packages</a>
+                    </li>
+                </ul>
+                <div class="d-flex flex-column flex-lg-row gap-2 mt-3 mt-lg-0 ms-lg-3">
+                    <a href="signup.html" class="btn btn-warning fw-semibold">Sign Up</a>
+                    <a href="login.html" class="btn btn-outline-warning">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="page-hero py-5 text-center">
+        <div class="container">
+            <span class="badge hero-badge px-3 py-2 mb-3">Explore the World</span>
+            <h1 class="display-5 fw-bold mb-2">Top Destinations</h1>
+            <p class="lead mb-3">Explore amazing destinations handpicked by our travel experts.</p>
+            <nav aria-label="breadcrumb" class="d-inline-block">
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <li class="breadcrumb-item"><a href="index.html" class="breadcrumb-link">Home</a></li>
+                    <li class="breadcrumb-item active text-white" aria-current="page">Destinations</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Destinations -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center fw-bold d-block">Popular Destinations</h2>
+            <p class="text-center text-muted mb-4">Handpicked places loved by our travellers.</p>
+
+            <!-- Filters -->
+            <div class="d-flex flex-wrap justify-content-center gap-2 mb-5">
+                <button type="button" class="filter-pill active">All</button>
+                <button type="button" class="filter-pill">India</button>
+                <button type="button" class="filter-pill">International</button>
+                <button type="button" class="filter-pill">Beach</button>
+                <button type="button" class="filter-pill">Hill Station</button>
+            </div>
+
+            <div class="row">
+                <!-- Kerala -->
+                <div class="col-md-6 col-lg-4 mb-4 d-flex">
+                    <div class="card w-100 h-100 shadow-sm border-0">
+                        <div class="card-img-wrapper">
+                            <img src="images/kerala.jpg" alt="Kerala">
+                            <span class="badge text-bg-primary destination-badge">Nature</span>
+                            <span class="badge text-bg-warning rating-badge">
+                                <i class="fa-solid fa-star"></i> 4.8
+                            </span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fw-bold">Kerala</h5>
+                            <p class="card-text text-muted">Experience the serene backwaters, pristine beaches and lush green hills of God's Own Country.</p>
+                            <div class="d-flex flex-wrap gap-3 mb-3 text-muted small">
+                                <span class="meta-item"><i class="fa-solid fa-sun me-1"></i>Best: Oct - Mar</span>
+                                <span class="meta-item"><i class="fa-solid fa-clock me-1"></i>5-7 Days</span>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between mt-auto">
+                                <span class="price">
+                                    <i class="fa-solid fa-indian-rupee-sign"></i>19,500
+                                </span>
+                                <small class="text-muted">per person</small>
+                            </div>
+                            <a href="booking.html" class="btn btn-primary w-100 mt-3">
+                                <i class="fa-solid fa-plane-departure me-2"></i>Book Trip
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Goa -->
+                <div class="col-md-6 col-lg-4 mb-4 d-flex">
+                    <div class="card w-100 h-100 shadow-sm border-0">
+                        <div class="card-img-wrapper">
+                            <img src="images/goa.jpg" alt="Goa">
+                            <span class="badge text-bg-success destination-badge">Beach</span>
+                            <span class="badge text-bg-warning rating-badge">
+                                <i class="fa-solid fa-star"></i> 4.7
+                            </span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fw-bold">Goa</h5>
+                            <p class="card-text text-muted">Relax on golden sandy beaches, explore vibrant nightlife and savour delicious seafood.</p>
+                            <div class="d-flex flex-wrap gap-3 mb-3 text-muted small">
+                                <span class="meta-item"><i class="fa-solid fa-sun me-1"></i>Best: Nov - Feb</span>
+                                <span class="meta-item"><i class="fa-solid fa-clock me-1"></i>4-6 Days</span>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between mt-auto">
+                                <span class="price">
+                                    <i class="fa-solid fa-indian-rupee-sign"></i>15,500
+                                </span>
+                                <small class="text-muted">per person</small>
+                            </div>
+                            <a href="booking.html" class="btn btn-primary w-100 mt-3">
+                                <i class="fa-solid fa-plane-departure me-2"></i>Book Trip
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bali -->
+                <div class="col-md-6 col-lg-4 mb-4 d-flex">
+                    <div class="card w-100 h-100 shadow-sm border-0">
+                        <div class="card-img-wrapper">
+                            <img src="images/bali.jpg" alt="Bali">
+                            <span class="badge text-bg-info destination-badge">Island</span>
+                            <span class="badge text-bg-warning rating-badge">
+                                <i class="fa-solid fa-star"></i> 4.9
+                            </span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fw-bold">Bali</h5>
+                            <p class="card-text text-muted">Discover ancient temples, lush rice terraces and the ultimate tropical paradise vibes.</p>
+                            <div class="d-flex flex-wrap gap-3 mb-3 text-muted small">
+                                <span class="meta-item"><i class="fa-solid fa-sun me-1"></i>Best: Apr - Oct</span>
+                                <span class="meta-item"><i class="fa-solid fa-clock me-1"></i>7-10 Days</span>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between mt-auto">
+                                <span class="price">
+                                    <i class="fa-solid fa-indian-rupee-sign"></i>13,500
+                                </span>
+                                <small class="text-muted">per person</small>
+                            </div>
+                            <a href="booking.html" class="btn btn-primary w-100 mt-3">
+                                <i class="fa-solid fa-plane-departure me-2"></i>Book Trip
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manali -->
+                <div class="col-md-6 col-lg-4 mb-4 d-flex">
+                    <div class="card w-100 h-100 shadow-sm border-0">
+                        <div class="card-img-wrapper">
+                            <img src="images/bg2.jpg" alt="Manali">
+                            <span class="badge text-bg-primary destination-badge">Hill Station</span>
+                            <span class="badge text-bg-warning rating-badge">
+                                <i class="fa-solid fa-star"></i> 4.7
+                            </span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fw-bold">Manali</h5>
+                            <p class="card-text text-muted">Snow-capped mountains, adventure sports and cosy hill-top stays in the Himalayas.</p>
+                            <div class="d-flex flex-wrap gap-3 mb-3 text-muted small">
+                                <span class="meta-item"><i class="fa-solid fa-snowflake me-1"></i>Best: Oct - Jun</span>
+                                <span class="meta-item"><i class="fa-solid fa-clock me-1"></i>5-7 Days</span>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between mt-auto">
+                                <span class="price">
+                                    <i class="fa-solid fa-indian-rupee-sign"></i>11,000
+                                </span>
+                                <small class="text-muted">per person</small>
+                            </div>
+                            <a href="booking.html" class="btn btn-primary w-100 mt-3">
+                                <i class="fa-solid fa-plane-departure me-2"></i>Book Trip
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dubai -->
+                <div class="col-md-6 col-lg-4 mb-4 d-flex">
+                    <div class="card w-100 h-100 shadow-sm border-0">
+                        <div class="card-img-wrapper">
+                            <img src="images/bg3.jpg" alt="Dubai">
+                            <span class="badge text-bg-danger destination-badge">City</span>
+                            <span class="badge text-bg-warning rating-badge">
+                                <i class="fa-solid fa-star"></i> 4.6
+                            </span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fw-bold">Dubai</h5>
+                            <p class="card-text text-muted">Skyscrapers, desert safaris, shopping malls and world-class luxury experiences.</p>
+                            <div class="d-flex flex-wrap gap-3 mb-3 text-muted small">
+                                <span class="meta-item"><i class="fa-solid fa-sun me-1"></i>Best: Nov - Mar</span>
+                                <span class="meta-item"><i class="fa-solid fa-clock me-1"></i>6-8 Days</span>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between mt-auto">
+                                <span class="price">
+                                    <i class="fa-solid fa-indian-rupee-sign"></i>14,500
+                                </span>
+                                <small class="text-muted">per person</small>
+                            </div>
+                            <a href="booking.html" class="btn btn-primary w-100 mt-3">
+                                <i class="fa-solid fa-plane-departure me-2"></i>Book Trip
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jaipur -->
+                <div class="col-md-6 col-lg-4 mb-4 d-flex">
+                    <div class="card w-100 h-100 shadow-sm border-0">
+                        <div class="card-img-wrapper">
+                            <img src="images/kerala.jpg" alt="Jaipur">
+                            <span class="badge text-bg-warning destination-badge">Culture</span>
+                            <span class="badge text-bg-warning rating-badge">
+                                <i class="fa-solid fa-star"></i> 4.5
+                            </span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title fw-bold">Jaipur</h5>
+                            <p class="card-text text-muted">Palaces, forts, vibrant bazaars and the royal heritage of Rajasthan.</p>
+                            <div class="d-flex flex-wrap gap-3 mb-3 text-muted small">
+                                <span class="meta-item"><i class="fa-solid fa-sun me-1"></i>Best: Oct - Mar</span>
+                                <span class="meta-item"><i class="fa-solid fa-clock me-1"></i>3-5 Days</span>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between mt-auto">
+                                <span class="price">
+                                    <i class="fa-solid fa-indian-rupee-sign"></i>9,999
+                                </span>
+                                <small class="text-muted">per person</small>
+                            </div>
+                            <a href="booking.html" class="btn btn-primary w-100 mt-3">
+                                <i class="fa-solid fa-plane-departure me-2"></i>Book Trip
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section text-white text-center py-5">
+        <div class="container">
+            <h2 class="fw-bold mb-3">Can't Find Your Dream Destination?</h2>
+            <p class="lead mb-4">Tell us where you want to go and we'll craft a custom itinerary just for you.</p>
+            <a href="booking.html" class="btn btn-warning btn-lg px-4 fw-bold">
+                <i class="fa-solid fa-paper-plane me-2"></i>Plan My Trip
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-4">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4 text-center text-md-start">
+                    <h5 class="fw-bold">
+                        <i class="fa-solid fa-plane-departure me-2 text-warning"></i>Tours &amp; Travels
+                    </h5>
+                    <p class="text-white-50 mb-3">Your trusted partner for unforgettable travel experiences across India and beyond.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="footer-link">Home</a></li>
+                        <li class="mb-2"><a href="about.html" class="footer-link">About Us</a></li>
+                        <li class="mb-2"><a href="packages.html" class="footer-link">Packages</a></li>
+                        <li class="mb-2"><a href="booking.html" class="footer-link">Book a Trip</a></li>
+                        <li class="mb-2"><a href="destination.html" class="footer-link">Destinations</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 text-center text-md-start">
+                    <h6 class="fw-bold mb-3">Contact Us</h6>
+                    <ul class="list-unstyled text-white-50">
+                        <li class="mb-2"><i class="fa-solid fa-phone me-2 text-warning"></i>+91 98765 43210</li>
+                        <li class="mb-2"><i class="fa-solid fa-envelope me-2 text-warning"></i>info@tourstravels.com</li>
+                        <li class="mb-2"><i class="fa-solid fa-location-dot me-2 text-warning"></i>123 Travel Street, Mumbai, India</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <p class="text-center text-white-50 mb-0 small">
+                &copy; 2026 Tours and Travels | Designed with Bootstrap
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
